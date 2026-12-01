@@ -1,6 +1,9 @@
-// Shader helper in the style of LearnOpenGL's shader.h.
-// Loads vertex + fragment (+ optional geometry) shaders from files, compiles,
-// links, and reports errors. Requires glad to be included/loaded first.
+
+
+// logic for shaders 
+// vertex shader -> geometry shader -> fragment shader 
+// shader code loads all the shaders, compiles them, and links them into a shader program
+
 #ifndef SHADER_H
 #define SHADER_H
 
@@ -17,32 +20,31 @@ class Shader
 public:
     unsigned int ID;
 
-    // geometryPath is optional: pass a path to enable a geometry shader
-    // (e.g. for the explode effect).
-    Shader(const char* vertexPath, const char* fragmentPath, const char* geometryPath = nullptr)
+ 
+    Shader(const char* vertexPath, const char* fragmentPath, const char* geometryPath)
     {
+        // basically reads the shader files -> turns them into strings -> compiles them 
         std::string vertexCode   = readFile(vertexPath);
         std::string fragmentCode = readFile(fragmentPath);
-        std::string geometryCode = geometryPath ? readFile(geometryPath) : "";
-
+        std::string geometryCode = readFile(geometryPath);
+        // links the shaders into a program + checks for errors
+        // so this can be used in the main loop to draw the model with the shader 
         unsigned int vertex   = compile(GL_VERTEX_SHADER,   vertexCode.c_str(),   "VERTEX");
         unsigned int fragment = compile(GL_FRAGMENT_SHADER, fragmentCode.c_str(), "FRAGMENT");
-        unsigned int geometry = 0;
-        if (geometryPath)
-            geometry = compile(GL_GEOMETRY_SHADER, geometryCode.c_str(), "GEOMETRY");
+        unsigned int geometry = compile(GL_GEOMETRY_SHADER, geometryCode.c_str(), "GEOMETRY");
+
 
         ID = glCreateProgram();
         glAttachShader(ID, vertex);
         glAttachShader(ID, fragment);
-        if (geometryPath)
-            glAttachShader(ID, geometry);
+        glAttachShader(ID, geometry);
+
         glLinkProgram(ID);
         checkErrors(ID, "PROGRAM");
 
         glDeleteShader(vertex);
         glDeleteShader(fragment);
-        if (geometryPath)
-            glDeleteShader(geometry);
+        glDeleteShader(geometry);
     }
 
     void use() const { glUseProgram(ID); }
