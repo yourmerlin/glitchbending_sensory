@@ -4,6 +4,7 @@ import ModelViewer from './ModelViewer'
 import BpmGraph from './BpmGraph'
 import CurrentBpm from './CurrentBpm'
 import { useHourData } from './heartData'
+import { hourFiles } from './hourFiles'
 import { MODEL_BOX, CURRENT_BPM_BOX, BPM_GRAPH_BOX, BACK_BUTTON } from './layout'
 
 // Inspect: one hour up close.
@@ -12,16 +13,9 @@ import { MODEL_BOX, CURRENT_BPM_BOX, BPM_GRAPH_BOX, BACK_BUTTON } from './layout
 //  - current bpm -> the heart rate + time of day where the line is
 // The "slot" divs are the empty white insides of each frame.
 
-// placeholder: hour 1 of the real pulsoid replay (public/placeholder). later: the picked hour's files
-const PLACEHOLDER_MODEL = {
-  obj: 'placeholder/hour_01_model.obj',
-  color: 'placeholder/hour_01_model_color.jpg',
-  alpha: 'placeholder/hour_01_model_alpha.png',
-}
-const PLACEHOLDER_BPM = 'placeholder/hour_01_bpm.json'
-
 export default function InspectScreen({ hour, onBack }) {
-  const data = useHourData(PLACEHOLDER_BPM)
+  const files = hourFiles(hour)
+  const data = useHourData(files.bpm)
   const [time, setTime] = useState(0) // seconds into the hour, where the line is
 
   return (
@@ -30,7 +24,7 @@ export default function InspectScreen({ hour, onBack }) {
 
       <img style={place(MODEL_BOX.frame)} src="screens/inspect/model_box_area.svg" alt="" />
       <div className="slot" style={place(MODEL_BOX.inside)} data-hour={hour}>
-        <ModelViewer files={PLACEHOLDER_MODEL} />
+        <ModelViewer files={files} />
       </div>
 
       <img style={place(CURRENT_BPM_BOX.frame)} src="screens/inspect/current_bpm.svg" alt="" />

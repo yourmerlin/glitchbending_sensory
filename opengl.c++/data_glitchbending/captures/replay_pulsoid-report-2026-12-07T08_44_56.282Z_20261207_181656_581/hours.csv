@@ -1,2 +1,0 @@
-hour,start_time,end_time,avg_bpm,lowest_bpm,highest_bpm,minutes_with_heart_data,passes_scheduled,passes_done,counts_as_high_hour,glitch_after,model,obj_file,screenshot_file
-1,2026-12-07 03:45:00,2026-12-07 04:45:00,107.0,95.0,129.0,11.8,2,1,yes,5.0%,3,hour_01_model.obj,hour_01_screenshot.jpg

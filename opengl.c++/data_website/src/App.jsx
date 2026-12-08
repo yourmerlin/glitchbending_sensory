@@ -1,4 +1,4 @@
-﻿import { useState } from 'react'
+import { useState } from 'react'
 import Stage from './Stage'
 import HomeScreen from './HomeScreen'
 import InspectScreen from './InspectScreen'
@@ -17,7 +17,13 @@ export default function App() {
           onStart={() => setScreen('inspect')}
         />
       ) : (
-        <InspectScreen hour={selectedHour} onBack={() => setScreen('home')} />
+        <InspectScreen
+          hour={selectedHour}
+          onBack={() => {
+            setSelectedHour(null) // coming back = start fresh, nothing picked
+            setScreen('home')
+          }}
+        />
       )}
     </Stage>
   )

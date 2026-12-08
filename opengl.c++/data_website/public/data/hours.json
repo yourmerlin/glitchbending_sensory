@@ -1,0 +1,98 @@
+[
+ {
+  "hour": 1,
+  "start_clock": "13:06:25",
+  "avg_bpm": 106.6,
+  "model": 2,
+  "glitch": "5.0%",
+  "alpha": true
+ },
+ {
+  "hour": 2,
+  "start_clock": "14:06:25",
+  "avg_bpm": 110.4,
+  "model": 3,
+  "glitch": "10.0%",
+  "alpha": true
+ },
+ {
+  "hour": 3,
+  "start_clock": "15:06:25",
+  "avg_bpm": 120.2,
+  "model": 3,
+  "glitch": "15.0%",
+  "alpha": true
+ },
+ {
+  "hour": 4,
+  "start_clock": "16:06:25",
+  "avg_bpm": 122.2,
+  "model": 3,
+  "glitch": "20.0%",
+  "alpha": true
+ },
+ {
+  "hour": 5,
+  "start_clock": "17:06:25",
+  "avg_bpm": 106.6,
+  "model": 2,
+  "glitch": "25.0%",
+  "alpha": true
+ },
+ {
+  "hour": 6,
+  "start_clock": "18:06:25",
+  "avg_bpm": 113.4,
+  "model": 3,
+  "glitch": "30.0%",
+  "alpha": true
+ },
+ {
+  "hour": 7,
+  "start_clock": "19:06:25",
+  "avg_bpm": 128.0,
+  "model": 3,
+  "glitch": "35.0%",
+  "alpha": true
+ },
+ {
+  "hour": 8,
+  "start_clock": "20:06:25",
+  "avg_bpm": 108.7,
+  "model": 2,
+  "glitch": "40.0%",
+  "alpha": true
+ },
+ {
+  "hour": 9,
+  "start_clock": "21:06:25",
+  "avg_bpm": 101.6,
+  "model": 2,
+  "glitch": "45.0%",
+  "alpha": true
+ },
+ {
+  "hour": 10,
+  "start_clock": "22:06:25",
+  "avg_bpm": 106.0,
+  "model": 2,
+  "glitch": "50.0%",
+  "alpha": true
+ },
+ {
+  "hour": 11,
+  "start_clock": "23:06:25",
+  "avg_bpm": 105.7,
+  "model": 2,
+  "glitch": "55.0%",
+  "alpha": true
+ },
+ {
+  "hour": 12,
+  "start_clock": "00:06:25",
+  "avg_bpm": 108.1,
+  "model": 2,
+  "glitch": "57.5%",
+  "alpha": true
+ }
+]

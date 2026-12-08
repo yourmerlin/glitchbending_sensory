@@ -1,0 +1,13 @@
+hour,start_time,end_time,avg_bpm,lowest_bpm,highest_bpm,minutes_with_heart_data,passes_scheduled,passes_done,counts_as_high_hour,glitch_after,model,obj_file,screenshot_file
+1,2026-12-07 13:06:25,2026-12-07 14:06:25,106.6,90.0,160.0,55.8,2,2,yes,0.4%,3,hour_01_model.obj,hour_01_screenshot.jpg
+2,2026-12-07 14:06:25,2026-12-07 15:06:25,110.4,92.0,170.0,56.4,1,1,yes,0.6%,3,hour_02_model.obj,hour_02_screenshot.jpg
+3,2026-12-07 15:06:25,2026-12-07 16:06:25,120.2,93.0,179.0,49.1,1,1,yes,0.8%,3,hour_03_model.obj,hour_03_screenshot.jpg
+4,2026-12-07 16:06:25,2026-12-07 17:06:25,122.2,104.0,155.0,60.0,1,1,yes,1.0%,3,hour_04_model.obj,hour_04_screenshot.jpg
+5,2026-12-07 17:06:25,2026-12-07 18:06:25,106.6,92.0,132.0,60.0,1,1,yes,1.2%,3,hour_05_model.obj,hour_05_screenshot.jpg
+6,2026-12-07 18:06:25,2026-12-07 19:06:25,113.4,94.0,162.0,49.4,1,1,yes,1.4%,3,hour_06_model.obj,hour_06_screenshot.jpg
+7,2026-12-07 19:06:25,2026-12-07 20:06:25,128.0,107.0,181.0,50.6,1,1,yes,1.6%,3,hour_07_model.obj,hour_07_screenshot.jpg
+8,2026-12-07 20:06:25,2026-12-07 21:06:25,108.7,87.0,139.0,60.0,1,1,yes,1.8%,3,hour_08_model.obj,hour_08_screenshot.jpg
+9,2026-12-07 21:06:25,2026-12-07 22:06:25,101.6,80.0,139.0,60.0,1,1,yes,2.0%,3,hour_09_model.obj,hour_09_screenshot.jpg
+10,2026-12-07 22:06:25,2026-12-07 23:06:25,106.0,89.0,133.0,60.0,1,1,yes,2.2%,3,hour_10_model.obj,hour_10_screenshot.jpg
+11,2026-12-07 23:06:25,2026-12-08 00:06:25,105.7,96.0,138.0,60.0,1,1,yes,2.4%,3,hour_11_model.obj,hour_11_screenshot.jpg
+12,2026-12-08 00:06:25,2026-12-08 01:06:25,108.1,96.0,128.0,27.0,1,1,yes,2.6%,3,hour_12_model.obj,hour_12_screenshot.jpg

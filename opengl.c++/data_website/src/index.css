@@ -86,8 +86,41 @@ button {
 .hour-box:hover,
 .hour-box.selected {
   z-index: 1;
-  color: #e40078;
-  filter: drop-shadow(0 4px 18px #e40078);
+  color: #ff10cb;
+  filter: drop-shadow(0 4px 18px #ff10cb);
+}
+
+/* hour number, tucked in the box's top left corner */
+.hour-label {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  min-width: 40px;
+  padding: 2px 8px;
+  background: white;
+  border: 2px solid currentColor;
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 26px;
+  font-weight: 700;
+  text-align: center;
+  color: #305ad9;
+  pointer-events: none;
+}
+.hour-box:hover .hour-label,
+.hour-box.selected .hour-label {
+  color: #ff10cb;
+}
+
+/* hovering or picking an hour blurs the other boxes (the hovered + picked ones stay sharp) */
+.hour-box {
+  transition: transform 0.2s ease, filter 0.3s ease;
+}
+.hour-boxes.has-selection .hour-box:not(.selected),
+.hour-boxes:has(.hour-box:hover) .hour-box:not(:hover):not(.selected) {
+  filter: blur(4px);
+}
+.hour-boxes.has-selection .hour-box:not(.selected):hover {
+  filter: drop-shadow(0 4px 18px #ff10cb);
 }
 
 /* empty insides of the inspect frames, ready for content */
@@ -98,7 +131,7 @@ button {
 /* start pressed with no hour picked: every box flashes pink twice */
 @keyframes pick-an-hour {
   0%, 50%, 100% { color: black; filter: none; }
-  25%, 75% { color: #e40078; filter: drop-shadow(0 4px 18px #e40078); }
+  25%, 75% { color: #ff10cb; filter: drop-shadow(0 4px 18px #ff10cb); }
 }
 .hour-boxes.hint .hour-box:not(.selected) {
   animation: pick-an-hour 0.9s ease-in-out;
@@ -165,8 +198,8 @@ button {
   bottom: 0;
   width: 2px;
   margin-left: -1px;
-  background: #e40078;
-  box-shadow: 0 0 10px #e40078;
+  background: #ff10cb;
+  box-shadow: 0 0 10px #ff10cb;
   pointer-events: none;
 }
 .playhead-handle {
@@ -176,7 +209,7 @@ button {
   width: 14px;
   height: 14px;
   background: white;
-  border: 2px solid #e40078;
+  border: 2px solid #ff10cb;
 }
 
 .no-pointer {
@@ -229,6 +262,58 @@ button {
 @media (prefers-reduced-motion: reduce) {
   .arrow-float,
   .arrow-trail.shown {
+    animation: none;
+  }
+}
+
+/* ---- pixel dither over the background (home screen) ---- */
+.dither {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated; /* keep the dither pixels sharp squares when scaled up */
+  pointer-events: none;
+}
+
+/* ---- moving sky pictures (home screen) ---- */
+.sky {
+  overflow: hidden;
+  pointer-events: none;
+  animation: sky-rise var(--rise-time) linear infinite;
+  will-change: transform;
+}
+@keyframes sky-rise {
+  from { transform: translateY(var(--rise-from)); }
+  to   { transform: translateY(var(--rise-to)); }
+}
+.sky-scroll {
+  width: 100%;
+  will-change: transform;
+}
+.sky-image {
+  display: block;
+}
+.sky-flipped {
+  transform: scaleY(-1);
+}
+.sky-up {
+  animation: sky-up var(--sky-time) linear infinite;
+}
+.sky-down {
+  animation: sky-down var(--sky-time) linear infinite;
+}
+@keyframes sky-up {
+  from { transform: translateY(0); }
+  to   { transform: translateY(var(--loop)); }
+}
+@keyframes sky-down {
+  from { transform: translateY(var(--loop)); }
+  to   { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky,
+  .sky-scroll {
     animation: none;
   }
 }

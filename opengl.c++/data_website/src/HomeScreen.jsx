@@ -2,7 +2,10 @@ import { useRef, useState } from 'react'
 import HourBox from './HourBox'
 import Arrows from './Arrows'
 import Title from './Title'
+import SkyStrips from './SkyStrips'
+import Dither from './Dither'
 import { place } from './Stage'
+import { hourFiles } from './hourFiles'
 import { HOUR_BOXES, START_BUTTON } from './layout'
 
 // Home: background, the typing title, the moving cursor arrows, the 12 hour boxes and start.
@@ -29,15 +32,17 @@ export default function HomeScreen({ selectedHour, onSelectHour, onStart }) {
   return (
     <div className="screen" onPointerMove={followMouse}>
       <img className="screen-bg" src="screens/home/bg_nochange.png" alt="" />
+      <Dither src="screens/home/bg_nochange.png" />
+      <SkyStrips />
       <Title />
 
-      <div key={hint} className={hint ? 'hour-boxes hint' : 'hour-boxes'}>
+      <div key={hint} className={'hour-boxes' + (hint ? ' hint' : '') + (selectedHour ? ' has-selection' : '')}>
         {HOUR_BOXES.map((box) => (
           <HourBox
             key={box.hour}
             box={box}
             selected={box.hour === selectedHour}
-            image={null /* later: that hour's screenshot */}
+            image={hourFiles(box.hour).screenshot}
             onSelect={() => onSelectHour(box.hour)}
           />
         ))}

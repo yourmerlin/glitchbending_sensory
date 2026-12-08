@@ -1,23 +1,5 @@
 
-// ------ OUR LOGIC FLOW -------
 
-// load 3D model
-// class of model
-// sub-class (attribute) of vertices, indices, textures
-// processNode -> processMesh -> loadMaterialTextures
-// use framebuffers to help with optimization
-// struct vertex textures should be a global variable so it can run in the GPU
-
-
-// struct vertex, indicies, textures (because c++ is a compiled language, we need to define the struct before we can use it in the Mesh class)
-// use geometry shader effet to create the explosion(be able to move vertices in the coordinate system
-
-// you can use time to have a dynamic/live effect
-// heart rate (BPM) comes from a watch through the Pulsoid app (see PulsoidWatch)
-// bpm -> send to shader (global var for bpm)
-
-
-// would need to pull my obj file 
 
 
 // get the normal vector of the triangle (3 vertices) and use it to move the vertices in the direction of the normal vector
@@ -952,29 +934,12 @@ private:
 };
 
 
-// =====================================================================
-// ----------------------- DATA COLLECTION -----------------------------
-// =====================================================================
-// a 12 hour session of my day. the glitch only changes in "passes":
-//
-//   - every hour gets a number of passes, spread evenly through the hour
-//       (2 passes = one every 30 min, 3 = one every 20 min, ...)
-//   - at each pass: if my AVERAGE bpm since the last pass was above 80 -> the glitch goes up
-//     by GLITCH_PER_PASS. 80 or below -> nothing happens, the body stays how it is
-//   - first "high" hour = 2 passes. if the next hour is high again, passes x 1.5
-//       (2 -> 3 -> 4.5 -> 6.75 ... rounded to the nearest: 2, 3, 5, 7, 10 ...)
-//   - an hour where no pass happened resets that back to 2 for the next high hour
-//   - at the end of every hour: the hour's average bpm picks which of my 3 models to show,
-//     then it saves an .obj + a screenshot, and writes a row in the spreadsheets
-//
-// everything in between passes is FROZEN (no wind ripples / flutter / color drift / pulse),
-// so what's on screen is exactly what gets saved.
-
 // ---- settings to fine tune ----
-const float GLITCH_PER_PASS  = 0.05f;   // how much each pass adds (1.0 = fully glitched -> 20 passes)
-const float HIGH_BPM         = 80.0f;   // a pass only happens when the average is ABOVE this
+const float GLITCH_PER_PASS  = 0.025f;  // how much each pass adds (0.025 = 2.5%). with 2 passes an hour, a fully
+                                        // high day ends around 60% (0.05 + the x1.5 streak was fully glitched by hour 5)
+const float HIGH_BPM         = 80.0f;   // a pass only glitches when the average is ABOVE this
 const int   FIRST_HOUR_PASSES = 2;      // passes in the first high hour (and after a reset)
-const float STREAK_MULTIPLY  = 1.5f;    // high hour after a high hour: passes x this (2 -> 3 -> 4.5 ...)
+const float STREAK_MULTIPLY  = 1.0f;    // high hour after a high hour: passes x this (1.0 = always the same; 1.5 = 2 -> 3 -> 4.5 ...)
 const int   SESSION_HOURS    = 12;      // how long the session lasts
 // how big the jump in the colors / contour shape is at every pass (bigger = more change)
 const float SHIFT_PER_PASS   = 7.3f;
@@ -984,8 +949,7 @@ const float TEST_SPEED       = 1.0f;
 // (2 = a 12 hour day takes about 6 seconds + the time to save each hour)
 const float REPLAY_MINUTES_PER_FRAME = 2.0f;
 
-// my 3 models (one .obj in each folder, with its .mtl + texture next to it):
-//   model 1 = normal + 80 - 90 bpm,  model 2 = 90 - 100 bpm,  model 3 = 100+ bpm
+
 const string STATE_MODEL_DIRS[3] = { "state_models/1_normal_80_90",
                                      "state_models/2_90_100",
                                      "state_models/3_100_plus" };
@@ -1002,8 +966,8 @@ const float FRONT_ANGLE[3] = { -90.0f, 120.0f, 0.0f };
 // which model an hour's average bpm picks: 0 = model 1, 1 = model 2, 2 = model 3
 int modelForBpm(float avgBpm)
 {
-    if (avgBpm >= 100.0f) return 2;
-    if (avgBpm >= 90.0f)  return 1;
+    if (avgBpm >= 110.0f) return 2;
+    if (avgBpm >= 100.0f)  return 1;
     return 0;   // normal + 80 - 90
 }
 

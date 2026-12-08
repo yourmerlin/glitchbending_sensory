@@ -43,6 +43,8 @@ export default function HourBox({ box, selected, image, onSelect }) {
           />
         ))}
       </svg>
+      {/* which hour of the 12 */}
+      <span className="hour-label">{box.hour}</span>
     </button>
   )
 }
