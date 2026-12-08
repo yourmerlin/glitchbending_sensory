@@ -1,0 +1,7 @@
+hour,start_time,end_time,avg_bpm,lowest_bpm,highest_bpm,minutes_with_heart_data,passes_scheduled,passes_done,counts_as_high_hour,glitch_after,model,obj_file,screenshot_file
+1,2026-11-29 19:53:20,2026-11-29 20:53:20,85.0,85.0,85.0,60.0,2,2,yes,10.0%,1,hour_01_model.obj,hour_01_screenshot.jpg
+2,2026-11-29 20:53:20,2026-11-29 21:53:20,95.0,95.0,95.0,60.0,3,3,yes,25.0%,2,hour_02_model.obj,hour_02_screenshot.jpg
+3,2026-11-29 21:53:20,2026-11-29 22:53:20,110.0,110.0,110.0,60.0,5,5,yes,50.0%,3,hour_03_model.obj,hour_03_screenshot.jpg
+4,2026-11-29 22:53:20,2026-11-29 23:53:20,72.0,72.0,72.0,60.0,7,0,no,50.0%,1,hour_04_model.obj,hour_04_screenshot.jpg
+5,2026-11-29 23:53:20,2026-11-30 00:53:20,110.0,110.0,110.0,60.0,2,2,yes,60.0%,3,hour_05_model.obj,hour_05_screenshot.jpg
+6,2026-11-30 00:53:20,2026-11-30 01:53:20,110.0,110.0,110.0,0.4,3,1,yes,65.0%,3,hour_06_model.obj,hour_06_screenshot.jpg
