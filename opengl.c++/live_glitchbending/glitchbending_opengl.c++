@@ -392,6 +392,36 @@ bool keyPressed(GLFWwindow* window, int key)
     return pressed;
 }
 
+// F11: fullscreen on / off, on whichever monitor the window is mostly on
+// (with 2 screens: drag the window onto the one you want, then press F11)
+void toggleFullscreen(GLFWwindow* window)
+{
+    static int savedX = 100, savedY = 100, savedW = SCR_WIDTH, savedH = SCR_HEIGHT;
+    if (glfwGetWindowMonitor(window))
+    {
+        // back to a normal window, where it was before
+        glfwSetWindowMonitor(window, NULL, savedX, savedY, savedW, savedH, 0);
+        return;
+    }
+    glfwGetWindowPos(window, &savedX, &savedY);
+    glfwGetWindowSize(window, &savedW, &savedH);
+
+    // find the monitor the middle of the window is on
+    int count;
+    GLFWmonitor** monitors = glfwGetMonitors(&count);
+    GLFWmonitor* target = glfwGetPrimaryMonitor();
+    int cx = savedX + savedW / 2, cy = savedY + savedH / 2;
+    for (int i = 0; i < count; i++)
+    {
+        int mx, my;
+        glfwGetMonitorPos(monitors[i], &mx, &my);
+        const GLFWvidmode* m = glfwGetVideoMode(monitors[i]);
+        if (cx >= mx && cx < mx + m->width && cy >= my && cy < my + m->height) { target = monitors[i]; break; }
+    }
+    const GLFWvidmode* mode = glfwGetVideoMode(target);
+    glfwSetWindowMonitor(window, target, 0, 0, mode->width, mode->height, mode->refreshRate);
+}
+
 const string CAPTURE_DIR = "captures";
 const string CHARACTER_DIR = "character_objs";
 // used only if character_objs has no .obj files in it yet
@@ -1127,8 +1157,9 @@ int main()
 
  
     float bpm = 0.0f;   
-    PulsoidWatch watch;  
-    int lastSource = -1;   
+    PulsoidWatch watch;
+    watch.start();   // reads pulsoid_token.txt + connects to the watch (without this the heart rate never comes in)
+    int lastSource = -1;
 
     // counting each beat -> to know which beatphase we are in
     float beatPhase = 0.0f;
@@ -1237,6 +1268,7 @@ int main()
 
         if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS)
             glfwSetWindowShouldClose(window, true);
+        if (keyPressed(window, GLFW_KEY_F11)) toggleFullscreen(window);
 
         // ----------  menu scren (glitch & chars) ----------
         if (screen != Screen::Glitch)
