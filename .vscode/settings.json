@@ -1,0 +1,12 @@
+{
+  "files.associations": {
+    "*.c++": "cpp",
+    "*.vert": "glsl",
+    "*.geom": "glsl",
+    "*.frag": "glsl"
+  },
+  "glsllint.glslangValidatorPath": "C:/Users/susan/tools/glslang/bin/glslang.exe",
+  "C_Cpp.default.configurationProvider": "",
+  "cmake.configureOnOpen": false,
+  "cmake.sourceDirectory": "C:/Users/susan/OneDrive/Desktop/fall 2026/glitchbending_sensory/glitchbending_sensory/opengl.c++"
+}
